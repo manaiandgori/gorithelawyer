@@ -155,6 +155,7 @@ section{position:relative;z-index:1;}
 .prod .price small{font-size:16px;font-weight:400;opacity:0.6;}
 .prod .old{font-size:14px;color:#aaa;text-decoration:line-through;margin-top:4px;}
 .prod .save{display:inline-block;background:var(--pink-pale);color:var(--header);font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px;margin-top:10px;}
+.prod .early{display:flex;align-items:center;gap:6px;background:var(--pink);color:var(--ink);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:10px;margin-top:12px;}
 .prod ul{list-style:none;margin:22px 0;flex-grow:1;}
 .prod li{font-size:14px;padding:7px 0;display:flex;gap:9px;align-items:flex-start;}
 .prod li .c{color:var(--pink);font-weight:700;flex-shrink:0;}
@@ -162,10 +163,23 @@ section{position:relative;z-index:1;}
 .prod .btn-soft{background:var(--pink-pale);color:var(--header);}
 .prod .btn-soft:hover{background:var(--pink-soft);}
 
-.promo-note{margin-top:36px;background:var(--white);border:1.5px dashed var(--pink);border-radius:20px;padding:24px 30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
-.promo-note .tag{background:var(--pink);color:var(--ink);font-weight:700;font-size:13px;padding:6px 14px;border-radius:12px;white-space:nowrap;}
-.promo-note p{font-size:15px;}
-.promo-note b{color:var(--header);}
+.prod .per{font-size:13px;font-weight:600;color:var(--ink);opacity:0.7;margin-top:8px;}
+.prod .per.highlight{background:var(--pink-pale);color:var(--header);opacity:1;display:inline-block;padding:5px 12px;border-radius:12px;font-weight:700;}
+.group-title{font-family:'Noto Serif Thai',serif;font-size:24px;color:var(--header);margin-bottom:8px;font-weight:700;}
+.group-title span{display:block;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:400;opacity:0.7;margin-top:4px;}
+.prod-grid{margin-top:24px;}
+
+/* ตารางเทียบราคาแบบ Nintendo */
+.compare-price{margin-top:36px;background:var(--white);border:1.5px solid var(--pink-soft);border-radius:24px;padding:32px;}
+.cp-head{font-weight:700;color:var(--header);font-size:17px;margin-bottom:24px;text-align:center;}
+.cp-row{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
+.cp-name{width:130px;font-size:14px;color:var(--ink);flex-shrink:0;font-weight:500;}
+.cp-bar{flex-grow:1;background:var(--pink-pale);border-radius:20px;height:26px;overflow:hidden;}
+.cp-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--header));border-radius:20px;transition:width 1s ease;}
+.cp-val{width:120px;text-align:right;font-weight:700;color:var(--ink);font-size:16px;flex-shrink:0;}
+.cp-val small{font-size:12px;font-weight:400;opacity:0.6;}
+.cp-val.best{color:var(--header);}
+.cp-note{font-size:12.5px;color:var(--ink);opacity:0.6;margin-top:14px;text-align:center;}
 
 /* ===== contact ===== */
 .contact{position:relative;z-index:1;}
@@ -217,7 +231,7 @@ footer .logo{justify-content:center;margin-bottom:14px;}
     <a href="#about">เกี่ยวกับ</a>
     <a href="#why">ทำไมต้องที่นี่</a>
     <a href="#products">สินค้า</a>
-    <a href="#contact" class="nav-cta">สั่งซื้อ</a>
+    <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="nav-cta">สั่งซื้อ</a>
   </div>
 </nav>
 
@@ -296,58 +310,104 @@ footer .logo{justify-content:center;margin-bottom:14px;}
 <section class="products" id="products">
   <div class="wrap">
     <span class="sec-tag reveal">สินค้าและราคา</span>
-    <h2 class="sec-title reveal">เลือกชุดที่เหมาะกับคุณ</h2>
-    <p class="sec-sub reveal">ทุกชุดเป็นไฟล์ PDF รูปแบบคำถาม–ธงคำตอบ ส่งทันทีหลังชำระเงิน</p>
+    <h2 class="sec-title reveal">ยิ่งซื้อครบ ยิ่งคุ้ม</h2>
+    <p class="sec-sub reveal">ทุกชุดเป็นไฟล์ PDF รูปแบบคำถาม–ธงคำตอบ ส่งทันทีหลังชำระเงิน — ดูราคาเฉลี่ยต่อขาด้านล่างได้เลยว่าแบบไหนคุ้มกว่า</p>
+
+    <!-- กลุ่มวิชาหลัก 4 ขา -->
+    <h3 class="group-title reveal">วิชาหลัก 4 ขา <span>แพ่ง · อาญา · วิ.แพ่ง · วิ.อาญา</span></h3>
     <div class="prod-grid">
 
       <div class="prod reveal">
-        <div class="pname">รายขา รายปี</div>
-        <div class="pdesc">เลือกเฉพาะขาที่ต้องการ เช่น วิ.แพ่ง ปีล่าสุด</div>
+        <div class="pname">รายขา</div>
+        <div class="pdesc">เลือกเฉพาะขาที่ต้องการ</div>
         <div class="price">฿249</div>
-        <div class="save">เริ่มต้นง่าย</div>
+        <div class="per">เฉลี่ย ฿249 / ขา</div>
         <ul>
-          <li><span class="c">✓</span> 1 ขา 1 ปี</li>
+          <li><span class="c">✓</span> 1 ขา</li>
           <li><span class="c">✓</span> Q&A ฎีกาคัดสรร</li>
           <li><span class="c">✓</span> ไฟล์ PDF ส่งทันที</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJvLYV9249tOufdakS99tQOzw6mwWz3sQkqemVCXHVxyruVg/viewform?usp=sharing&ouid=107140272147973096540" target="_blank" class="btn btn-soft">สั่งซื้อ</a>
+        <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="btn btn-soft">สั่งซื้อ</a>
       </div>
 
       <div class="prod featured reveal">
-        <span class="pop">★ ขายดีที่สุด</span>
-        <div class="pname">ชุด 4 ขา รายปี</div>
-        <div class="pdesc">ครบทุกขา แพ่ง · อาญา · วิ.แพ่ง · วิ.อาญา</div>
+        <span class="pop">★ คุ้มที่สุด</span>
+        <div class="pname">ชุด 4 ขา</div>
+        <div class="pdesc">ครบทุกขาในชุดเดียว</div>
         <div class="price">฿790</div>
-        <div class="old">ปกติ ฿996</div>
+        <div class="per highlight">เฉลี่ยเพียง ฿197.5 / ขา</div>
+        <div class="old">เทียบซื้อแยก ฿996</div>
         <div class="save">ประหยัด 20%</div>
+        <div class="early">⏳ ราคานี้สำหรับ 50 ท่านแรกเท่านั้น</div>
         <ul>
           <li><span class="c">✓</span> ครบทั้ง 4 ขา</li>
           <li><span class="c">✓</span> เหมาะกับเตรียมสอบจริงจัง</li>
           <li><span class="c">✓</span> คุ้มกว่าซื้อแยก</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJvLYV9249tOufdakS99tQOzw6mwWz3sQkqemVCXHVxyruVg/viewform?usp=sharing&ouid=107140272147973096540" target="_blank" class="btn btn-primary">สั่งซื้อ</a>
+        <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="btn btn-primary">สั่งซื้อ</a>
       </div>
 
       <div class="prod reveal">
         <div class="pname">ชุด 5 ปี ครบ 4 ขา</div>
-        <div class="pdesc">Flagship — ฎีกา 5 ปีย้อนหลัง ครบทุกวิชา</div>
+        <div class="pdesc">Flagship — ฎีกาปี 2564–2568</div>
         <div class="price">฿1,990</div>
-        <div class="old">ปกติ ฿3,950</div>
+        <div class="per highlight">เฉลี่ยเพียง ฿99.5 / ขา–ปี</div>
+        <div class="old">เทียบซื้อแยก ฿3,950</div>
         <div class="save">ประหยัด 50%</div>
+        <div class="early">⏳ ราคานี้สำหรับ 50 ท่านแรกเท่านั้น</div>
         <ul>
-          <li><span class="c">✓</span> ฎีกาปี 2564 ถึง 2568 ครบ 4 ขา</li>
+          <li><span class="c">✓</span> ฎีกาปี 2564–2568 ครบ 4 ขา</li>
           <li><span class="c">✓</span> ครอบคลุมที่สุด</li>
-          <li><span class="c">✓</span> สิทธิซื้อฎีกาใหม่ ปี 2569 ลด 50%</li>
+          <li><span class="c">✓</span> คุ้มที่สุดต่อหน่วย</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdJvLYV9249tOufdakS99tQOzw6mwWz3sQkqemVCXHVxyruVg/viewform?usp=sharing&ouid=107140272147973096540" target="_blank" class="btn btn-soft">สั่งซื้อ</a>
+        <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="btn btn-soft">สั่งซื้อ</a>
       </div>
 
     </div>
 
-    <div class="promo-note reveal">
-      <span class="tag">สิทธิลูกค้าเก่า</span>
-      <p><b>ซื้อชุด 5 ปี แล้วไ ด้สิทธิพิเศษ</b> — ฎีกาปีใหม่ (2569) ลด 50% ทันที เพียง ฿125/ขา หรือ ฿395 ครบ 4 ขา</p>
+    <!-- ตารางเทียบราคาแบบ Nintendo -->
+    <div class="compare-price reveal">
+      <div class="cp-head">เทียบความคุ้มค่า — ราคาเฉลี่ยต่อขา</div>
+      <div class="cp-row">
+        <div class="cp-name">รายขา</div>
+        <div class="cp-bar"><span style="width:100%"></span></div>
+        <div class="cp-val">฿249 <small>/ ขา</small></div>
+      </div>
+      <div class="cp-row">
+        <div class="cp-name">ชุด 4 ขา</div>
+        <div class="cp-bar"><span style="width:79%"></span></div>
+        <div class="cp-val best">฿197.5 <small>/ ขา</small></div>
+      </div>
+      <div class="cp-row">
+        <div class="cp-name">ชุด 5 ปี ครบ 4 ขา</div>
+        <div class="cp-bar"><span style="width:40%"></span></div>
+        <div class="cp-val best">฿99.5 <small>/ ขา–ปี</small></div>
+      </div>
+      <p class="cp-note">* ยิ่งเลือกชุดใหญ่ ราคาเฉลี่ยต่อขายิ่งถูกลง</p>
     </div>
+
+    <!-- กลุ่มวิชากฎหมายพิเศษ -->
+    <h3 class="group-title reveal" style="margin-top:64px;">วิชากฎหมายพิเศษ <span>เลือกสอบ 1 วิชา</span></h3>
+    <p class="sec-sub reveal" style="margin-bottom:36px;">ในการสอบเลือกได้ 1 วิชา จาก 7 วิชา: ทรัพย์สินทางปัญญา/ลิขสิทธิ์ · ล้มละลายและฟื้นฟู · แรงงาน · วิ.ผู้บริโภค · เยาวชนและครอบครัว · การค้าระหว่างประเทศ · ภาษี</p>
+    <div class="prod-grid" style="grid-template-columns:minmax(280px,420px);justify-content:center;">
+
+      <div class="prod featured reveal">
+        <span class="pop">★ เลือกวิชาที่จะสอบ</span>
+        <div class="pname">วิชากฎหมายพิเศษ (รายวิชา)</div>
+        <div class="pdesc">เลือกวิชาพิเศษที่จะใช้สอบ 1 วิชา</div>
+        <div class="price">฿599</div>
+        <div class="per highlight">ต่อ 1 วิชา</div>
+        <ul>
+          <li><span class="c">✓</span> เลือกได้ 1 วิชา จาก 7 วิชา</li>
+          <li><span class="c">✓</span> Q&A ฎีกาเฉพาะทาง</li>
+          <li><span class="c">✓</span> หาเอกสารแบบนี้ได้ยากในตลาด</li>
+          <li><span class="c">✓</span> ไฟล์ PDF ส่งทันที</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="btn btn-primary">สั่งซื้อ</a>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -358,7 +418,7 @@ footer .logo{justify-content:center;margin-bottom:14px;}
       <h2>พร้อมเริ่มฝึกเขียนตอบแล้วหรือยัง?</h2>
       <p>ทักมาได้เลย มีไฟล์ตัวอย่างให้ลองอ่านฟรีก่อนตัดสินใจ พร้อมตอบทุกคำถามเรื่องการเตรียมสอบ</p>
       <div class="contact-btns">
-        <a href="#" class="btn btn-fb">📘 ทักเพจ Facebook</a>
+        <a href="https://docs.google.com/forms/d/1vmRvyjmoE8lIFDKX-L8-YqzkYBUqC_CmCG0DW99APIY/viewform" target="_blank" class="btn btn-fb">📝 กรอกฟอร์มสั่งซื้อ</a>
         <a href="#" class="btn btn-line">💬 แอด LINE</a>
       </div>
     </div>
